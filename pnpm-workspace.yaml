@@ -1,0 +1,9 @@
+# Build scripts these packages ship are not needed: prebuilt binaries cover
+# build, lint and the dev server. Marking them false keeps `pnpm install` green.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+  core-js-pure: false
+  esbuild: false
+  onnxruntime-node: false
+  protobufjs: false
