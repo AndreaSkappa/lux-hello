@@ -1,0 +1,15 @@
+{
+  "scope": "x_475313_lux_hello",
+  "scopeId": "498d72076d5741c1a5902298c538b741",
+  "name": "Lux Hello",
+  "metadataDir": "src/plugin-xmls",
+  "appOutputDir": "dist-metadata/app",
+  "packageSourceCodeOnInstance": true,
+  "staticContent": {
+    "assets": {
+      "./public/**": {
+        "publicPath": "[$config.aiux.basename]/public"
+      }
+    }
+  }
+}

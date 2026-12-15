@@ -1,0 +1,14 @@
+{
+  "name": "Lux Hello",
+  "projectId": "x-475313-lux-hello-lux-hello",
+  "basename": "lux-hello",
+  "srcDir": "src/lux",
+  "landing": "/home",
+  "createAnalyticsApp": true,
+  "development": {
+    "token": ""
+  },
+  "build": {
+    "exclude": ["**/*.test.js", "**/test/**"]
+  }
+}
