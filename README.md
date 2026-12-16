@@ -1,6 +1,6 @@
 # lux-hello
 
-Portale Lux (ServiceNow AI Experience / AIUX) per l'istanza `dev394734`.
+Portale Lux (ServiceNow AI Experience / AIUX) per l'istanza `deloittedemosam` (https://deloittedemosam.service-now.com).
 App scoped `x_475313_lux_hello`, generata con `now-sdk init --template javascript.aiux`.
 
 - Codice dell'app: `src/lux/` (`application.js`, `theme.js`, `pages/`, `widgets/`)
@@ -9,10 +9,11 @@ App scoped `x_475313_lux_hello`, generata con `now-sdk init --template javascrip
 
 ## Aprire il portale in locale
 
-Sull'istanza il runtime Lux (Karuna, servito da `/sncapps/aix`) non è ancora
-attivo, quindi `https://dev394734.service-now.com/aiux/lux-hello/home` non si
-carica. Il server di sviluppo dell'SDK fa girare il runtime sul tuo computer e
-prende i dati dall'istanza.
+Il portale, una volta installato, è all'indirizzo
+`https://deloittedemosam.service-now.com/aiux/lux-hello/home`, ma si apre solo
+se sull'istanza è attivo il runtime Lux (Karuna, servito da `/sncapps/aix`).
+In alternativa, il server di sviluppo dell'SDK fa girare il runtime sul tuo
+computer e prende i dati dall'istanza.
 
 Requisiti: Node.js 24.14.1 o successivo (vedi `.nvmrc`) e git.
 
@@ -27,8 +28,8 @@ Requisiti: Node.js 24.14.1 o successivo (vedi `.nvmrc`) e git.
 2. Salva le credenziali dell'istanza (chiede utente e password, una volta sola):
 
    ```bash
-   npx now-sdk auth --add https://dev394734.service-now.com --type basic --alias dev394734
-   npx now-sdk auth --use dev394734
+   npx now-sdk auth --add https://deloittedemosam.service-now.com --type basic --alias deloittedemosam
+   npx now-sdk auth --use deloittedemosam
    ```
 
 3. Avvia il server di sviluppo:
@@ -55,8 +56,12 @@ corepack pnpm build
 corepack pnpm run deploy
 ```
 
-L'app è già installata su `dev394734`: funzionerà direttamente dall'istanza
-appena ServiceNow attiverà il runtime Lux.
+L'app è stata installata per la prima volta su `dev394734`; su
+`deloittedemosam` va installata con i comandi qui sopra.
+
+Lo scope `x_475313_lux_hello` usa il prefisso vendor di `dev394734`. Prima di
+installare, controlla il prefisso di `deloittedemosam` (proprietà
+`glide.appcreator.company.code`): se è diverso, valuta se rinominare lo scope.
 
 ## Note per le sessioni cloud di Claude Code
 

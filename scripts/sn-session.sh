@@ -3,7 +3,7 @@
 # The agent proxy injects Basic auth on every request to the instance, so we
 # open a session with curl and hand the cookie + user token to the SDK.
 # Usage: source scripts/sn-session.sh
-SN_SDK_INSTANCE_URL="${SN_SDK_INSTANCE_URL:-https://dev394734.service-now.com}"
+SN_SDK_INSTANCE_URL="${SN_SDK_INSTANCE_URL:-https://deloittedemosam.service-now.com}"
 _jar="$(mktemp)"
 _hdr="$(mktemp)"
 curl -sS -c "$_jar" -b "$_jar" -o /dev/null "$SN_SDK_INSTANCE_URL/api/now/table/sys_user?sysparm_limit=1&sysparm_fields=sys_id"
