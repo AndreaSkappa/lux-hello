@@ -17,10 +17,11 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Automation Governance, Approval & Safety. */
 @customElement('x-dei-lux-hello-lux-hello-governance-page')
+@title('Automation Governance, Approval & Safety')
 @global(false)
 export default class GovernancePage extends AIUXElement {
   _store = new StoreController(this);

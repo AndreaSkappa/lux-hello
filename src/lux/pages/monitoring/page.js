@@ -17,7 +17,7 @@ import '../../components/status-badge.js';
 import '../../components/forecast-chart.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 const BACKTEST_SERIES = [
   23, 25, 26, 27, 28, 31, 33, 32, 40, 41, 42, 47, 55, 57, 62, 64, 69, 72, 79, 88
@@ -34,6 +34,7 @@ const COVERAGE_GAPS = [
 
 /** Intelligent Monitoring & Observability Advisor. */
 @customElement('x-dei-lux-hello-lux-hello-monitoring-page')
+@title('Intelligent Monitoring & Observability Advisor')
 @global(false)
 export default class MonitoringPage extends AIUXElement {
   _store = new StoreController(this);

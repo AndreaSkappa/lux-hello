@@ -17,7 +17,7 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 const DIAGNOSTIC_STEPS = [
   () => i18n.getMessage('Validate source metric freshness and service status'),
@@ -63,6 +63,7 @@ const KNOWN_ISSUES = [
 
 /** Intelligent Runbook & Guided Troubleshooting. */
 @customElement('x-dei-lux-hello-lux-hello-runbooks-page')
+@title('Intelligent Runbook & Guided Troubleshooting')
 @global(false)
 export default class RunbooksPage extends AIUXElement {
   _store = new StoreController(this);

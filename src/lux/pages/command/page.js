@@ -18,7 +18,7 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Ranked next actions: [title getter, rationale getter, serviceId, procedureId]. */
 const NEXT_ACTIONS = [
@@ -47,6 +47,7 @@ const NEXT_ACTIONS = [
  * remediate and improve. Landing page of the console.
  */
 @customElement('x-dei-lux-hello-lux-hello-command-page')
+@title('Operations Command Center')
 @global(false)
 export default class CommandPage extends AIUXElement {
   _store = new StoreController(this);

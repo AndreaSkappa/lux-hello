@@ -17,10 +17,11 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Remediation Execution & Monitoring: every invocation mode, with logs and effect. */
 @customElement('x-dei-lux-hello-lux-hello-execution-page')
+@title('Remediation Execution & Monitoring')
 @global(false)
 export default class ExecutionPage extends AIUXElement {
   _store = new StoreController(this);

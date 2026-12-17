@@ -16,7 +16,7 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Example prioritization scores: [label getter, score]. */
 const PRIORITY_EXAMPLES = [
@@ -27,6 +27,7 @@ const PRIORITY_EXAMPLES = [
 
 /** Preventive Action & Pre-Incident Risk Center. */
 @customElement('x-dei-lux-hello-lux-hello-risks-page')
+@title('Preventive Action & Pre-Incident Risk Center')
 @global(false)
 export default class RisksPage extends AIUXElement {
   _store = new StoreController(this);

@@ -20,7 +20,7 @@ import '../../components/status-badge.js';
 import '../../components/stat-grid.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 const ROLLOUT = [
   () => i18n.getMessage('1 · Shadow Mode'),
@@ -31,6 +31,7 @@ const ROLLOUT = [
 
 /** AI Automation Advisor & Safe Rollout. */
 @customElement('x-dei-lux-hello-lux-hello-advisor-page')
+@title('AI Automation Advisor & Safe Rollout')
 @global(false)
 export default class AdvisorPage extends AIUXElement {
   _store = new StoreController(this);
