@@ -1,0 +1,33 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "library",
+          "name": "sdk-build-plugins",
+          "group": "@servicenow",
+          "version": "0.0.1",
+          "author": "ServiceNow"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "lux-hello",
+      "version": "1.0.0",
+      "bom-ref": "pkg:servicenow/lux-hello@1.0.0?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40",
+      "description": "AIUX application: lux-hello",
+      "purl": "pkg:servicenow/lux-hello@1.0.0?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40"
+    }
+  },
+  "components": [],
+  "dependencies": [
+    {
+      "ref": "pkg:servicenow/lux-hello@1.0.0?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40"
+    }
+  ]
+}

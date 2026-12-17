@@ -1,0 +1,30 @@
+{
+  "nowIdKey": "aiux-color-swatch|lux-hello",
+  "uniqueKey": "lux-hello",
+  "demo_install": false,
+  "table": "sys_aix_color_swatch",
+  "fields": {
+    "name": {
+      "value": "lux-hello-neutral-swatch"
+    },
+    "color_swatch": {
+      "value": ""
+    },
+    "use_hex_value": {
+      "value": "true"
+    },
+    "hex_value": {
+      "value": "#F8F7F4"
+    },
+    "source_aix_project": {
+      "isRef": true,
+      "nowIdKey": "aiux-project|x-dei-lux-hello-lux-hello",
+      "table": "sys_aix_project"
+    },
+    "sys_policy": {
+      "value": "read"
+    }
+  },
+  "sourceFiles": [],
+  "sysIdSourceKey": "x-dei-lux-hello-lux-hello:aiux-color-swatch|lux-hello"
+}

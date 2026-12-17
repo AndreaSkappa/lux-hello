@@ -1,0 +1,35 @@
+{
+  "nowIdKey": "sys-analytics-app|lux-hello",
+  "uniqueKey": "lux-hello",
+  "demo_install": false,
+  "table": "sys_analytics_app",
+  "fields": {
+    "active": {
+      "value": "true"
+    },
+    "application_name": {
+      "value": "lux-hello"
+    },
+    "table_name": {
+      "value": "sys_aix_experience"
+    },
+    "enable_unauthenticated_user_tracking": {
+      "value": "false"
+    },
+    "analytics_channel": {
+      "isRef": true,
+      "explicitSysId": "b46f07e67f0012103ff504866d866575",
+      "table": "sys_analytics_channel"
+    },
+    "app_sys_id": {
+      "isRef": true,
+      "nowIdKey": "aiux-experience|lux-hello",
+      "table": "sys_aix_experience"
+    },
+    "sys_policy": {
+      "value": "read"
+    }
+  },
+  "sourceFiles": [],
+  "sysIdSourceKey": "x-dei-lux-hello-lux-hello:sys-analytics-app|lux-hello"
+}

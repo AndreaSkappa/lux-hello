@@ -1,0 +1,47 @@
+{
+  "nowIdKey": "aiux-theme|lux-hello",
+  "uniqueKey": "lux-hello",
+  "demo_install": false,
+  "table": "sys_aix_theme",
+  "fields": {
+    "name": {
+      "value": "lux-hello"
+    },
+    "primary_color": {
+      "value": "#032D42"
+    },
+    "accent_color": {
+      "value": "#63DF4E"
+    },
+    "shape": {
+      "isCdata": true,
+      "value": "{\"selector_radius\":\"0.75rem\",\"field_radius\":\"0.5rem\",\"boxes_radius\":\"1rem\",\"border_width\":\"1px\"}"
+    },
+    "fonts": {
+      "isCdata": true,
+      "value": ""
+    },
+    "mobile_color_variables": {
+      "value": ""
+    },
+    "token_overrides": {
+      "isCdata": true,
+      "value": ""
+    },
+    "neutral_swatch": {
+      "isRef": true,
+      "nowIdKey": "aiux-color-swatch|lux-hello",
+      "table": "sys_aix_color_swatch"
+    },
+    "source_aix_project": {
+      "isRef": true,
+      "nowIdKey": "aiux-project|x-dei-lux-hello-lux-hello",
+      "table": "sys_aix_project"
+    },
+    "sys_policy": {
+      "value": "read"
+    }
+  },
+  "sourceFiles": [],
+  "sysIdSourceKey": "x-dei-lux-hello-lux-hello:aiux-theme|lux-hello"
+}

@@ -1,0 +1,625 @@
+{
+  "layouts": [
+    {
+      "id": ".widget-sandbox",
+      "route": "/.widget-sandbox",
+      "tagName": "aiux-widget-sandbox-layout",
+      "hasLoader": false,
+      "bundle": "layout-.widget-sandbox-BYIS2k7B.js",
+      "chunks": [],
+      "ssr": ".widget-sandbox\\layout.js",
+      "isolateBundle": "isolate/pages/.widget-sandbox/layout.js"
+    },
+    {
+      "id": ".widget-sandbox-bare",
+      "route": "/.widget-sandbox-bare",
+      "tagName": "aiux-widget-sandbox-bare-layout",
+      "hasLoader": false,
+      "bundle": "layout-.widget-sandbox-bare-DyhQhz_g.js",
+      "chunks": [],
+      "ssr": ".widget-sandbox-bare\\layout.js",
+      "isolateBundle": "isolate/pages/.widget-sandbox-bare/layout.js"
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "tagName": "x-dei-lux-hello-lux-hello-home-page",
+      "hasLoader": false,
+      "requiredTranslations": [
+        {
+          "message": "AIUX starter application"
+        },
+        {
+          "message": "Build ServiceNow experiences faster."
+        },
+        {
+          "message": "We've scaffolded a basic two-page application to accelerate your development."
+        },
+        {
+          "message": "View incident list"
+        },
+        {
+          "message": "Start from home"
+        },
+        {
+          "message": "Sample widget"
+        },
+        {
+          "message": "Hello world widget"
+        },
+        {
+          "message": "A minimal AIUX widget with a server script, included as a starting point for custom widgets."
+        },
+        {
+          "message": "Documentation"
+        },
+        {
+          "message": "Explore the AIUX docs for components, APIs, and guides to build your ServiceNow experience."
+        },
+        {
+          "message": "Learn"
+        },
+        {
+          "message": "AI-ready out of the box"
+        },
+        {
+          "message": "Start building with AIUX agent skills and linting rules already configured — your AI coding agent understands your project conventions from the start."
+        },
+        {
+          "message": "Build"
+        },
+        {
+          "message": "Deploy to ServiceNow"
+        },
+        {
+          "message": "When you're ready, push your experience to a ServiceNow instance with a single command using the built-in deploy pipeline."
+        },
+        {
+          "message": "Deploy"
+        }
+      ],
+      "bundle": "home/page-CBbsoUAY.js",
+      "chunks": [],
+      "ssr": "home/page.js",
+      "layouts": [
+        "default"
+      ],
+      "isolateBundle": "isolate/pages/home/page.js",
+      "minRuntime": "22.67.0",
+      "requiredBy": [
+        {
+          "api": "aiux-components-core#AIUXElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-services#i18n",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#css",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#customElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#html",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#nothing",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#property",
+          "since": "22.67.0"
+        }
+      ]
+    },
+    {
+      "route": "/.widget-sandbox",
+      "tagName": "aiux-widget-sandbox-index-page",
+      "hasLoader": false,
+      "bundle": ".widget-sandbox/page-Bd49AHyE.js",
+      "chunks": [],
+      "ssr": ".widget-sandbox/page.js",
+      "layouts": [
+        ".widget-sandbox"
+      ],
+      "isolateBundle": "isolate/pages/.widget-sandbox/page.js",
+      "minRuntime": "22.67.0",
+      "requiredBy": [
+        {
+          "api": "aiux-components-core#AIUXAppLayoutElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#AIUXElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#css",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#customElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#html",
+          "since": "22.67.0"
+        }
+      ]
+    },
+    {
+      "route": "/home",
+      "tagName": "x-dei-lux-hello-lux-hello-home-page",
+      "hasLoader": false,
+      "requiredTranslations": [
+        {
+          "message": "AIUX starter application"
+        },
+        {
+          "message": "Build ServiceNow experiences faster."
+        },
+        {
+          "message": "We've scaffolded a basic two-page application to accelerate your development."
+        },
+        {
+          "message": "View incident list"
+        },
+        {
+          "message": "Start from home"
+        },
+        {
+          "message": "Sample widget"
+        },
+        {
+          "message": "Hello world widget"
+        },
+        {
+          "message": "A minimal AIUX widget with a server script, included as a starting point for custom widgets."
+        },
+        {
+          "message": "Documentation"
+        },
+        {
+          "message": "Explore the AIUX docs for components, APIs, and guides to build your ServiceNow experience."
+        },
+        {
+          "message": "Learn"
+        },
+        {
+          "message": "AI-ready out of the box"
+        },
+        {
+          "message": "Start building with AIUX agent skills and linting rules already configured — your AI coding agent understands your project conventions from the start."
+        },
+        {
+          "message": "Build"
+        },
+        {
+          "message": "Deploy to ServiceNow"
+        },
+        {
+          "message": "When you're ready, push your experience to a ServiceNow instance with a single command using the built-in deploy pipeline."
+        },
+        {
+          "message": "Deploy"
+        }
+      ],
+      "bundle": "home/page-CBbsoUAY.js",
+      "chunks": [],
+      "ssr": "home/page.js",
+      "layouts": [
+        "default"
+      ],
+      "isolateBundle": "isolate/pages/home/page.js",
+      "minRuntime": "22.67.0",
+      "requiredBy": [
+        {
+          "api": "aiux-components-core#AIUXElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-services#i18n",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#css",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#customElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#html",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#nothing",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#property",
+          "since": "22.67.0"
+        }
+      ]
+    },
+    {
+      "route": "/incidents",
+      "tagName": "x-dei-lux-hello-lux-hello-incidents-page",
+      "hasLoader": true,
+      "requiredTranslations": [
+        {
+          "message": "Example page"
+        },
+        {
+          "message": "Incidents"
+        },
+        {
+          "message": "This page uses aiux-list-connected to render a ServiceNow incident list, with filter/view/sort state synced to the URL (and shortened to a tiny URL once it gets long)."
+        },
+        {
+          "message": "Active incidents"
+        }
+      ],
+      "bundle": "incidents/page-DCYe3dRI.js",
+      "chunks": [],
+      "ssr": "incidents/page.js",
+      "layouts": [
+        "default"
+      ],
+      "requirements": {
+        "sysProperties": [
+          "glide.tiny_url_min_length",
+          "glide.ui.activity.sort_persistence_level",
+          "glide.activity.attachment_preview",
+          "glide.activity.edit_delete.timelimit",
+          "glide.ui.journal.use_html",
+          "aiux.ui.core.form.auto_draft_enabled",
+          "glide.ai.field_indicators.enabled",
+          "glide.ui.use_personalize_form_prop",
+          "glide.sys.domain.enabled",
+          "aiux.ui.forms.gql_capability.formatter_widget_metadata",
+          "aiux.ui.forms.gql_capability.choice_hint",
+          "aiux.ui.forms.gql_capability.sc.hideOnGrid",
+          "aiux.ui.forms.gql_capability.sc.luxWidgetId",
+          "aiux.ui.forms.gql_capability.sc.clientScriptUiType",
+          "aiux.ui.forms.gql_capability.ignore_class",
+          "aiux.ui.forms.gql_capability.field_validator_ui_type",
+          "aiux.ui.field.gql_capability.input_format",
+          "aiux.ui.action.new.endpoint",
+          "aiux.ui.actions.use.scripted.endpoint",
+          "aiux.ui.forms.gql_capability.view_rule_result",
+          "aiux.ui.forms.gql_capability.scope",
+          "aiux.ui.forms.gql_version",
+          "glide.ui.activity.filter_persistence_level",
+          "aiux.ui.form_context_menu_access.enabled",
+          "aiux.ui.field.decoration",
+          "glide.ui.attachment_drag_and_drop",
+          "glide.email_client.auto_save_enable",
+          "aiux.email_client.compose_draft_supported",
+          "glide.email_client.auto_save_interval",
+          "glide.ui.email.send.shortcut",
+          "glide.ui.enable_text_commands",
+          "glide.ui.enable_response_templates",
+          "glide.email_client.quick_message.insert",
+          "glide.ui.email_client.batch_search.limit",
+          "glide.ui.email.composer.a11ychecker.enabled",
+          "glide.ui.email.composer.enabled_plugins",
+          "glide.ui.email.composer.toolbar",
+          "glide.ui.html.editor.paste.html_import",
+          "glide.ui.html.editor.paste.filtered_inline_elements",
+          "glide.ui.html.editor.contextmenu",
+          "glide.ui.html.editor.font.collection",
+          "glide.ui.html.editor.newline_behavior",
+          "email.outbound.smime.signing.enabled",
+          "email.outbound.smime.encryption.enabled",
+          "glide.email.outbound.max_attachment_count",
+          "com.glide.attachment.max_size",
+          "glide.email.outbound.max_total_attachment_size_bytes",
+          "glide.email_address.rfc6530.enabled",
+          "aiux.list_activity.api_version",
+          "glide.ui.activity_stream.form_button",
+          "glide.email_client.check_write_access",
+          "glide.ui.presence.disabled",
+          "com.glide.activity.show_favoriting",
+          "aiux.ui.activity.avatar_icon_mode",
+          "sn_agent_workspace.activity_email_options_enabled",
+          "glide.email_reply_parser.max_body_chars",
+          "glide.activity.rule.sys_email.max_body_size",
+          "glide.ui.activity.email.use_display",
+          "aiux.activity.collapsible_stream.enabled",
+          "aiux.ui.forms.show_field_error_links",
+          "glide.ui.focus_first_element",
+          "glide.ui.page_alert.auto_dismiss_enabled",
+          "glide.ui.page_alert.timeout_ms",
+          "aiux.ui.conditionbuilder.gql_version",
+          "glide.ui.conditionBuilder.variableSetIdResultsLimit",
+          "glide.ui.autocomplete.wait_time",
+          "glide.ui.date_picker.first_day_of_week",
+          "glide.ui.date_time.min_year",
+          "glide.ui.date_time.max_year",
+          "glide.ui.duration.seconds.enabled",
+          "glide.ui.conditionBuilder.referenceResultLimit",
+          "glide.ui.should.exclude.operators",
+          "glide.lists.filter.pinned_tables_enabled",
+          "glide.lists.filter.pinned_tables",
+          "aiux.ui.lists.gql.detail_row",
+          "aiux.ui.lists.gql.list_control_config",
+          "aiux.ui.lists.gql.fuzzy_count",
+          "aiux.ui.lists.gql.context_menus",
+          "aiux.ui.lists.gql.create",
+          "aiux.ui.lists.gql.view_forced",
+          "aiux.ui.lists.gql.field_style",
+          "aiux.ui.lists.gql.empty_layout",
+          "aiux.ui.lists.gql.embedded_lists",
+          "aiux.ui.lists.gql.additional_params",
+          "aiux.ui.lists.gql.unique_primary_key",
+          "aiux.ui.lists.gql.context_menu_item_id",
+          "aiux.ui.lists.gql_version",
+          "glide.ui.per_page",
+          "glide.ui.list_edit",
+          "glide.ui.list_edit.show_calendar_only",
+          "aiux.ui.lists.edit_ignore_types",
+          "glide.ui.list_edit_ignore_types",
+          "com.snc.pdf.generation.accessibility",
+          "glide.list.duration_zero_default",
+          "aiux.ui.action.executor.useStackRedirect",
+          "glide.ai.list_indicators.enabled",
+          "glide.i18n.single_currency",
+          "glide.ui.list.allow_extended_fields"
+        ],
+        "plugins": [
+          "sn_ai_list_exp"
+        ],
+        "userPreferences": [
+          "glide.domain.session_scope_notification",
+          "aiux.ui.26.core.auto_draft_preference",
+          "glide.ui.show_annotations",
+          "glide.ui.show_secondary_field_labels",
+          "glide.ui.accessibility.show_hidden_controls",
+          "glide.ui.short_date_format",
+          "glide.ui.date_format",
+          "tabbed.forms",
+          "glide.ui.related_list_timing",
+          "glide.ui.accessibility.alertAutoFocus",
+          "glide.uxf.alert.auto_dismissal_enabled",
+          "glide.ui.accessibility",
+          "glide.ui.accessibility.accessible.dateFormat",
+          "condition_builder.show_field_labels",
+          "table.highlighting",
+          "table.wrap",
+          "table.compact",
+          "list_edit_double",
+          "lists.filter.pinned_tables",
+          "rowcount",
+          "list_edit_enable",
+          "currency_display",
+          "lists.live_updates",
+          "glide.ui.field_style_circles",
+          "list.splitViewWidth"
+        ]
+      },
+      "isolateBundle": "isolate/pages/incidents/page.js",
+      "coreComponentClosure": [
+        "@servicenow/aiux-components-loader",
+        "@servicenow/aiux-components-record/services",
+        "@servicenow/aiux-directive-icon",
+        "@servicenow/aiux-components-alert",
+        "@servicenow/aiux-components-dialog",
+        "@servicenow/aiux-components-empty-state-content",
+        "@servicenow/aiux-components-page-alert",
+        "@servicenow/aiux-sn-popover",
+        "@servicenow/aiux-components-action",
+        "@servicenow/aiux-components-ai-filter-assist",
+        "@servicenow/aiux-components-coe-list-selector",
+        "@servicenow/aiux-components-condition-builder",
+        "@servicenow/aiux-components-list"
+      ],
+      "minRuntime": "22.67.0",
+      "requiredBy": [
+        {
+          "api": "aiux-client#getGlobalRouter",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-client#navigate",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#AIUXElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#aiuxFetch",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#getSystemProperty",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#sp",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-list#",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-list#ListDataManager",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-services#i18n",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#css",
+          "since": "22.67.0"
+        }
+      ]
+    },
+    {
+      "route": "/.widget-sandbox/x-dei-lux-hello-lux-hello-hello-world",
+      "tagName": "aiux-widget-sandbox-x-dei-lux-hello-lux-hello-hello-world-page",
+      "hasLoader": false,
+      "bundle": ".widget-sandbox/x-dei-lux-hello-lux-hello-hello-world/page-Bhq4yQY9.js",
+      "chunks": [
+        "chunks/index-RUstjv8S.js"
+      ],
+      "ssr": ".widget-sandbox/x-dei-lux-hello-lux-hello-hello-world/page.js",
+      "layouts": [
+        ".widget-sandbox"
+      ],
+      "isolateBundle": "isolate/pages/.widget-sandbox/x-dei-lux-hello-lux-hello-hello-world/page.js",
+      "minRuntime": "22.67.0",
+      "requiredBy": [
+        {
+          "api": "aiux-components-core#AIUXAppLayoutElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#AIUXElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#AIUXWidgetElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#decorators",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-services#i18n",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#css",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#customElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#html",
+          "since": "22.67.0"
+        }
+      ]
+    },
+    {
+      "route": "/.widget-sandbox-bare/x-dei-lux-hello-lux-hello-hello-world",
+      "tagName": "aiux-widget-sandbox-x-dei-lux-hello-lux-hello-hello-world-bare-page",
+      "hasLoader": false,
+      "bundle": ".widget-sandbox-bare/x-dei-lux-hello-lux-hello-hello-world/page-LAmjpHeC.js",
+      "chunks": [
+        "chunks/index-RUstjv8S.js"
+      ],
+      "ssr": ".widget-sandbox-bare/x-dei-lux-hello-lux-hello-hello-world/page.js",
+      "layouts": [
+        ".widget-sandbox-bare"
+      ],
+      "isolateBundle": "isolate/pages/.widget-sandbox-bare/x-dei-lux-hello-lux-hello-hello-world/page.js",
+      "minRuntime": "22.67.0",
+      "requiredBy": [
+        {
+          "api": "aiux-components-core#AIUXAppLayoutElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#AIUXElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#AIUXWidgetElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-components-core#decorators",
+          "since": "22.67.0"
+        },
+        {
+          "api": "aiux-services#i18n",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#css",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#customElement",
+          "since": "22.67.0"
+        },
+        {
+          "api": "lit-core#html",
+          "since": "22.67.0"
+        }
+      ]
+    }
+  ],
+  "chunks": [
+    "chunks/index-RUstjv8S.js",
+    "chunks/index-RUstjv8S.js.map"
+  ],
+  "chunkRequiredTranslations": {
+    "chunks/index-RUstjv8S.js": [
+      {
+        "message": "Built with AIUX"
+      }
+    ]
+  },
+  "applicationLayout": "aiux-nav-layout",
+  "lifecycleBundle": "application-BFzGI2hI.js",
+  "lifecycleRequiredTranslations": [
+    {
+      "message": "Home"
+    },
+    {
+      "message": "Incidents"
+    },
+    {
+      "message": "lux-hello"
+    }
+  ],
+  "isolateBundlePaths": [
+    "isolate/application.js"
+  ],
+  "lifecycleCoreComponentClosure": [
+    "@servicenow/aiux-components-loader",
+    "@servicenow/aiux-directive-icon",
+    "@servicenow/aiux-components-ainh-gateway",
+    "@servicenow/aiux-components-alert",
+    "@servicenow/aiux-components-announcement-banner",
+    "@servicenow/aiux-components-empty-state-content",
+    "@servicenow/aiux-components-help-panel",
+    "@servicenow/aiux-components-notification-container",
+    "@servicenow/aiux-components-layout",
+    "@servicenow/aiux-components-page-alert",
+    "@servicenow/aiux-components-nav"
+  ],
+  "lifecycleIsolateHash": "405cdfe494ff5f52",
+  "lifecycleMinRuntime": "22.67.0",
+  "lifecycleRequiredBy": [
+    {
+      "api": "aiux-components-nav#navLayoutContext",
+      "since": "22.67.0"
+    },
+    {
+      "api": "aiux-services#i18n",
+      "since": "22.67.0"
+    }
+  ],
+  "platform": {
+    "contract": 2,
+    "features": []
+  },
+  "appTailwindStylesCSS": "app-tailwind-7fa24efa.css",
+  "appHeadCSS": "app-head-cb1dd0c1.css"
+}

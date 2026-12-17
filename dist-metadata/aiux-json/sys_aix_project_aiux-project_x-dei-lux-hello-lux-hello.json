@@ -1,0 +1,19 @@
+{
+  "nowIdKey": "aiux-project|x-dei-lux-hello-lux-hello",
+  "uniqueKey": "x-dei-lux-hello-lux-hello",
+  "demo_install": false,
+  "table": "sys_aix_project",
+  "fields": {
+    "name": {
+      "value": "lux-hello"
+    },
+    "project_id": {
+      "value": "x-dei-lux-hello-lux-hello"
+    },
+    "sys_policy": {
+      "value": "read"
+    }
+  },
+  "sourceFiles": [],
+  "sysIdSourceKey": "x-dei-lux-hello-lux-hello:aiux-project|x-dei-lux-hello-lux-hello"
+}

@@ -1,0 +1,47 @@
+{
+  "nowIdKey": "aiux-page|x-dei-lux-hello-lux-hello-home-page",
+  "uniqueKey": "x-dei-lux-hello-lux-hello-home-page",
+  "demo_install": false,
+  "table": "sys_aix_page",
+  "fields": {
+    "title": {
+      "value": "x-dei-lux-hello-lux-hello-home-page"
+    },
+    "path_pattern": {
+      "value": "/home"
+    },
+    "css": {
+      "value": ""
+    },
+    "roles": {
+      "value": ""
+    },
+    "hide_chat": {
+      "value": "false"
+    },
+    "order": {
+      "value": "100"
+    },
+    "active": {
+      "value": "true"
+    },
+    "extendable": {
+      "value": "true"
+    },
+    "page_widget": {
+      "isRef": true,
+      "nowIdKey": "aiux-page-widget|x-dei-lux-hello-lux-hello-home-page",
+      "table": "sys_aix_widget"
+    },
+    "source_aix_project": {
+      "isRef": true,
+      "nowIdKey": "aiux-project|x-dei-lux-hello-lux-hello",
+      "table": "sys_aix_project"
+    },
+    "sys_policy": {
+      "value": "read"
+    }
+  },
+  "sourceFiles": [],
+  "sysIdSourceKey": "x-dei-lux-hello-lux-hello:aiux-page|x-dei-lux-hello-lux-hello-home-page"
+}

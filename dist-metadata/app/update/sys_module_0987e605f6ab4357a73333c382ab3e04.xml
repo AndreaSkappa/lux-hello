@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<record_update table="sys_module">
+  <sys_module action="INSERT_OR_UPDATE" apply_defaults="true">
+    <sys_id>0987e605f6ab4357a73333c382ab3e04</sys_id>
+    <sys_scope display_value="x_dei_lux_hello">31c6ea63133043e48a4dcab9f2830e40</sys_scope>
+    <sys_update_name>sys_module_0987e605f6ab4357a73333c382ab3e04</sys_update_name>
+    <content><![CDATA[{
+  "name": "lux-hello",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIUX application: lux-hello",
+  "scripts": {
+    "build": "now-sdk build",
+    "doctor": "aiux doctor",
+    "dev": "now-sdk run dev",
+    "deploy": "now-sdk install --auth deloittedemosam",
+    "deploy:reinstall": "now-sdk install --reinstall --auth deloittedemosam",
+    "lint": "eslint .",
+    "agent:skills": "node scripts/setup-agent-skills.mjs",
+    "postinstall": "node scripts/setup-agent-skills.mjs"
+  },
+  "dependencies": {
+    "@servicenow/aiux": "23.41.7",
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@babel/eslint-parser": "^7.28.0",
+    "@babel/plugin-proposal-decorators": "^7.29.0",
+    "@eslint/js": "^9.39.0",
+    "@servicenow/eslint-plugin-aiux-a11y": "latest",
+    "@servicenow/eslint-plugin-aiux-app": "latest",
+    "@servicenow/eslint-plugin-aiux-i18n": "latest",
+    "@servicenow/eslint-plugin-aiux-ssr": "latest",
+    "@servicenow/eslint-plugin-aiux-style": "latest",
+    "@servicenow/agent-pack-aiux": "latest",
+    "@servicenow/agent-pack-horizon-design-knowledge": "latest",
+    "@servicenow/sdk": "4.15.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0"
+  },
+  "engines": {
+    "node": ">=24.14.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "@servicenow/aiux-components-condition-builder",
+      "@servicenow/aiux-document-viewer",
+      "@swc/core",
+      "core-js",
+      "isolated-vm",
+      "libxmljs2",
+      "sn-http-request"
+    ]
+  }
+}]]></content>
+    <external_source>false</external_source>
+    <path>x_dei_lux_hello/lux-hello/1.0.0/package.json</path>
+    <sys_name>x_dei_lux_hello/lux-hello/1.0.0/package.json</sys_name>
+  </sys_module>
+</record_update>

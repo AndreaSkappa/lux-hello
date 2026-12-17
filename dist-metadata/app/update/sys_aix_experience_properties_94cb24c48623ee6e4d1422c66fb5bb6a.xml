@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<record_update table="sys_aix_experience_properties">
+  <sys_aix_experience_properties action="INSERT_OR_UPDATE" apply_defaults="true">
+    <sys_id>94cb24c48623ee6e4d1422c66fb5bb6a</sys_id>
+    <sys_scope display_value="x_dei_lux_hello">31c6ea63133043e48a4dcab9f2830e40</sys_scope>
+    <sys_update_name>sys_aix_experience_properties_94cb24c48623ee6e4d1422c66fb5bb6a</sys_update_name>
+    <experience>07a152bbbc96c990b686cebdc9a63c0c</experience>
+    <name>appPlatform</name>
+    <source_aix_project>fb53a30c1fed99daed623080b28993db</source_aix_project>
+    <sys_policy>read</sys_policy>
+    <type>string</type>
+    <value>{"contract":2,"features":[]}</value>
+  </sys_aix_experience_properties>
+</record_update>

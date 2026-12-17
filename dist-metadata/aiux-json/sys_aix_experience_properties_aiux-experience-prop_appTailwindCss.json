@@ -1,0 +1,32 @@
+{
+  "nowIdKey": "aiux-experience-prop|appTailwindCss",
+  "uniqueKey": "appTailwindCss",
+  "demo_install": false,
+  "table": "sys_aix_experience_properties",
+  "fields": {
+    "name": {
+      "value": "appTailwindCss"
+    },
+    "type": {
+      "value": "string"
+    },
+    "experience": {
+      "isRef": true,
+      "nowIdKey": "aiux-experience|lux-hello",
+      "table": "sys_aix_experience"
+    },
+    "value": {
+      "value": "/*! tailwindcss v4.1.18 | MIT License | https://tailwindcss.com */\n@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-font-weight:initial}}}@layer base,components;@layer utilities{.h-\\[Npx\\]{height:Npx}.w-\\[Npx\\]{width:Npx}.bg-purple-100{background-color:var(--color-purple-100)}.font-extrabold{--tw-font-weight:var(--font-weight-extrabold);font-weight:var(--font-weight-extrabold)}.font-thin{--tw-font-weight:var(--font-weight-thin);font-weight:var(--font-weight-thin)}}@property --tw-font-weight{syntax:\"*\";inherits:false}\n"
+    },
+    "source_aix_project": {
+      "isRef": true,
+      "nowIdKey": "aiux-project|x-dei-lux-hello-lux-hello",
+      "table": "sys_aix_project"
+    },
+    "sys_policy": {
+      "value": "read"
+    }
+  },
+  "sourceFiles": [],
+  "sysIdSourceKey": "x-dei-lux-hello-lux-hello:aiux-experience-prop|appTailwindCss"
+}
