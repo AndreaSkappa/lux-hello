@@ -390,6 +390,169 @@ export class ApprovalDetail extends AIUXElement {
   }
 }
 
+/** Automation opportunity evidence, shown in the side panel. */
+@customElement('x-dei-lux-hello-lux-hello-opportunity-detail')
+export class OpportunityDetail extends AIUXElement {
+  @property({type: String, description: i18n.getMessage('Opportunity identifier')})
+  recordId = '';
+
+  _store = new StoreController(this);
+
+  static styles = css`
+    :host {
+      display: block;
+    }
+  `;
+
+  render() {
+    const s = this._store.store;
+    const o = s.opportunity(this.recordId);
+    if (!o) return nothing;
+    return html`
+      <div class="flex flex-col gap-4 p-5">
+        <p class="text-xs font-bold uppercase tracking-wide text-primary">
+          ${i18n.getMessage('Automation opportunity · {0}', [o.id])}
+        </p>
+        <h2 class="text-xl font-extrabold text-text-primary">${o.name}</h2>
+        <dl>
+          ${row(i18n.getMessage('Service'), s.serviceName(o.serviceId))}
+          ${row(
+            i18n.getMessage('Manual frequency'),
+            i18n.getMessage('{0} / month', [String(o.frequency)])
+          )}
+          ${row(i18n.getMessage('Historical success'), formatPercent(o.successRate))}
+          ${row(i18n.getMessage('Opportunity confidence'), formatPercent(o.confidence))}
+          ${row(
+            i18n.getMessage('Indicative time saved'),
+            i18n.getMessage('{0} h / month', [String(o.saved)])
+          )}
+          ${row(i18n.getMessage('Execution risk'), label(o.risk))}
+          ${row(i18n.getMessage('Rollout'), o.rollout)}
+          ${row(i18n.getMessage('Evidence'), i18n.getMessage('Synthetic repeated operator actions'))}
+          ${o.rejectedReason ? row(i18n.getMessage('Rejection reason'), o.rejectedReason) : nothing}
+        </dl>
+        <div class="flex flex-wrap justify-end gap-2">
+          ${actionButton({
+            text: i18n.getMessage('Shadow simulation'),
+            onClick: () => runAndClose(s.shadowOpportunity(o.id))
+          })}
+          ${actionButton({
+            text: i18n.getMessage('Create policy'),
+            permission: 'convertOpportunity',
+            variant: 'primary',
+            onClick: () => {
+              runAndClose(s.convertOpportunity(o.id));
+              goTo('/studio');
+            }
+          })}
+        </div>
+      </div>
+    `;
+  }
+}
+
+/** Editable monitoring rule proposal, shown in the side panel. */
+@customElement('x-dei-lux-hello-lux-hello-monitor-detail')
+export class MonitorDetail extends AIUXElement {
+  @property({type: String, description: i18n.getMessage('Monitoring proposal identifier')})
+  recordId = '';
+
+  _store = new StoreController(this);
+
+  static styles = css`
+    :host {
+      display: block;
+    }
+  `;
+
+  /** Values typed in the form, read when the rule is simulated or published. */
+  _fields() {
+    const value = id => this.renderRoot.querySelector(`#${id}`)?.value;
+    return {
+      metric: value('m-metric')?.trim(),
+      threshold: Number(value('m-threshold')),
+      window: Number(value('m-window')),
+      severity: value('m-severity')
+    };
+  }
+
+  render() {
+    const s = this._store.store;
+    const m = s.monitor(this.recordId);
+    if (!m) return nothing;
+    return html`
+      <div class="flex flex-col gap-4 p-5">
+        <p class="text-xs font-bold uppercase tracking-wide text-primary">
+          ${i18n.getMessage('Monitoring proposal · {0}', [m.id])}
+        </p>
+        <h2 class="text-xl font-extrabold text-text-primary">${m.name}</h2>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-bold text-text-secondary">${i18n.getMessage('Metric')}</span>
+            <input id="m-metric" class="aiux-input aiux-input-sm w-full" .value=${m.metric} />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-bold text-text-secondary">${i18n.getMessage('Threshold')}</span>
+            <input
+              id="m-threshold"
+              class="aiux-input aiux-input-sm w-full"
+              type="number"
+              step="0.1"
+              .value=${String(m.threshold)}
+            />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-bold text-text-secondary"
+              >${i18n.getMessage('Evaluation window · min')}</span
+            >
+            <input
+              id="m-window"
+              class="aiux-input aiux-input-sm w-full"
+              type="number"
+              .value=${String(m.window)}
+            />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-xs font-bold text-text-secondary">${i18n.getMessage('Severity')}</span>
+            <select id="m-severity" class="aiux-select aiux-select-sm w-full" .value=${m.severity}>
+              <option value="Warning" ?selected=${m.severity === 'Warning'}>
+                ${i18n.getMessage('Warning')}
+              </option>
+              <option value="Critical" ?selected=${m.severity === 'Critical'}>
+                ${label('Critical')}
+              </option>
+            </select>
+          </label>
+        </div>
+        <aiux-alert-message
+          type="info"
+          message=${i18n.getMessage(
+            'Backtest estimates {0} historical alerts. External monitoring configuration must use a reviewed integration adapter.',
+            [String(m.expectedAlerts)]
+          )}
+        ></aiux-alert-message>
+        <div class="flex flex-wrap justify-end gap-2">
+          ${actionButton({
+            text: i18n.getMessage('Reject'),
+            permission: 'rejectMonitoring',
+            onClick: () => runAndClose(s.rejectMonitoring(m.id))
+          })}
+          ${actionButton({
+            text: i18n.getMessage('Simulate'),
+            onClick: () => runAndClose(s.simulateMonitoring(m.id, this._fields()))
+          })}
+          ${actionButton({
+            text: i18n.getMessage('Approve / publish'),
+            permission: 'publishMonitoring',
+            variant: 'primary',
+            onClick: () => runAndClose(s.publishMonitoring(m.id, this._fields()))
+          })}
+        </div>
+      </div>
+    `;
+  }
+}
+
 let lastTrigger = null;
 let unsubscribePanel = null;
 
@@ -429,6 +592,18 @@ const DETAIL_KINDS = {
       .recordId=${id}
     ></x-dei-lux-hello-lux-hello-procedure-detail>`
   },
+  opportunity: {
+    title: () => i18n.getMessage('Automation opportunity'),
+    content: id => html`<x-dei-lux-hello-lux-hello-opportunity-detail
+      .recordId=${id}
+    ></x-dei-lux-hello-lux-hello-opportunity-detail>`
+  },
+  monitor: {
+    title: () => i18n.getMessage('Monitoring proposal'),
+    content: id => html`<x-dei-lux-hello-lux-hello-monitor-detail
+      .recordId=${id}
+    ></x-dei-lux-hello-lux-hello-monitor-detail>`
+  },
   approval: {
     title: () => i18n.getMessage('Approval'),
     content: id => html`<x-dei-lux-hello-lux-hello-approval-detail
@@ -439,7 +614,7 @@ const DETAIL_KINDS = {
 
 /**
  * Opens a record's detail in the layout's side panel. `kind` is warning,
- * risk, execution, procedure or approval. `trigger` is the element that
+ * risk, execution, procedure, approval, opportunity or monitor. `trigger` is the element that
  * opened it; it gets focus back when the panel closes.
  */
 export function openDetail(kind, id, trigger) {

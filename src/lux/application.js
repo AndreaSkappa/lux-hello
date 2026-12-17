@@ -4,45 +4,38 @@ import {AppTheme} from './theme.js';
 
 /**
  * Sidebar of the Autonomous IT Operations Console. Groups follow the mockup
- * (Overview, Intelligence, Execution, Control); dividers separate them. Only the pages built
- * in this release are listed: the remaining mockup pages are added here as
- * they are implemented.
+ * (Overview, Intelligence, Execution, Optimization, Control, Operations,
+ * Demo tools); dividers separate them.
  */
 function navItems() {
+  const item = (icon, title, path) => ({icon, title, action: {type: 'navigate', path}});
   return [
-    {
-      icon: 'dashboard-dial',
-      title: i18n.getMessage('Command Center'),
-      action: {type: 'navigate', path: '/command'}
-    },
+    // Overview
+    item('dashboard-dial', i18n.getMessage('Command Center'), '/command'),
     {divider: true},
-    {
-      icon: 'chart-line',
-      title: i18n.getMessage('Predictive Health'),
-      action: {type: 'navigate', path: '/predict'}
-    },
-    {
-      icon: 'triangle-exclamation',
-      title: i18n.getMessage('Pre-Incident Risk Center'),
-      action: {type: 'navigate', path: '/risks'}
-    },
+    // Intelligence
+    item('chart-line', i18n.getMessage('Predictive Health'), '/predict'),
+    item('triangle-exclamation', i18n.getMessage('Pre-Incident Risk Center'), '/risks'),
+    item('target', i18n.getMessage('Root Cause & Impact'), '/rootcause'),
     {divider: true},
-    {
-      icon: 'rotate-clockwise',
-      title: i18n.getMessage('Execution & Monitoring'),
-      action: {type: 'navigate', path: '/execution'}
-    },
-    {
-      icon: 'gear',
-      title: i18n.getMessage('Automation Policy Studio'),
-      action: {type: 'navigate', path: '/studio'}
-    },
+    // Execution
+    item('rotate-clockwise', i18n.getMessage('Execution & Monitoring'), '/execution'),
+    item('gear', i18n.getMessage('Automation Policy Studio'), '/studio'),
     {divider: true},
-    {
-      icon: 'shield-check',
-      title: i18n.getMessage('Governance & Safety'),
-      action: {type: 'navigate', path: '/governance'}
-    }
+    // Optimization
+    item('lightbulb', i18n.getMessage('AI Automation Advisor'), '/advisor'),
+    item('eye', i18n.getMessage('Monitoring Advisor'), '/monitoring'),
+    item('checklist', i18n.getMessage('Readiness & Roadmap'), '/readiness'),
+    {divider: true},
+    // Control
+    item('shield-check', i18n.getMessage('Governance & Safety'), '/governance'),
+    {divider: true},
+    // Operations
+    item('playbook', i18n.getMessage('Intelligent Runbooks'), '/runbooks'),
+    item('clipboard-check', i18n.getMessage('Shift Handover'), '/handover'),
+    {divider: true},
+    // Demo tools
+    item('play', i18n.getMessage('Demo Scenarios'), '/scenarios')
   ];
 }
 

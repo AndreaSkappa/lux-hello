@@ -43,6 +43,10 @@ const LABELS = {
   Unavailable: () => i18n.getMessage('Unavailable'),
   Inactive: () => i18n.getMessage('Inactive'),
   Blocked: () => i18n.getMessage('Blocked'),
+  Proposed: () => i18n.getMessage('Proposed'),
+  'Under Review': () => i18n.getMessage('Under Review'),
+  Simulated: () => i18n.getMessage('Simulated'),
+  'Approved / demo published': () => i18n.getMessage('Approved / demo published'),
   // Environments, domains
   Production: () => i18n.getMessage('Production'),
   Staging: () => i18n.getMessage('Staging'),

@@ -89,6 +89,26 @@ export default class ActionDialogs extends AIUXElement {
     this._finish(this._s.rejectApproval(this._s.dialog.id, reason), {closePanel: true});
   };
 
+  _confirmRejectOpportunity = () => {
+    const reason = this._field('dismiss-reason')?.value.trim();
+    if (!reason) {
+      this._error = i18n.getMessage('A rejection reason is required.');
+      this._field('dismiss-reason')?.focus();
+      return;
+    }
+    this._finish(this._s.rejectOpportunity(this._s.dialog.id, reason), {closePanel: true});
+  };
+
+  _confirmAddNote = () => {
+    const text = this._field('dismiss-reason')?.value.trim();
+    if (!text) {
+      this._error = i18n.getMessage('Enter a note.');
+      this._field('dismiss-reason')?.focus();
+      return;
+    }
+    this._finish(this._s.addNote(text));
+  };
+
   _confirmReactivate = () => {
     this._finish(this._s.requestReactivation(this._s.dialog.id), {closePanel: true});
   };
@@ -222,10 +242,10 @@ export default class ActionDialogs extends AIUXElement {
     );
   }
 
-  /** Required free-text reason with its inline error message. */
-  _reasonField(placeholder) {
+  /** Required free-text field (a reason by default) with its inline error message. */
+  _reasonField(placeholder, title = i18n.getMessage('Reason')) {
     return html`<label class="flex flex-col gap-1">
-        <span class="text-xs font-bold">${i18n.getMessage('Reason')}</span>
+        <span class="text-xs font-bold">${title}</span>
         <textarea
           id="dismiss-reason"
           class="aiux-textarea w-full"
@@ -263,6 +283,34 @@ export default class ActionDialogs extends AIUXElement {
         ${this._reasonField(i18n.getMessage('Reason for rejection'))}
       `,
       this._footer(i18n.getMessage('Reject request'), this._confirmRejectApproval, true)
+    );
+  }
+
+  _renderRejectOpportunity(id) {
+    return this._modal(
+      i18n.getMessage('Reject automation opportunity {0}', [id]),
+      html`
+        <p>
+          ${i18n.getMessage(
+            'Reason required. Rejected proposals are suppressed until materially new evidence is collected.'
+          )}
+        </p>
+        ${this._reasonField(
+          i18n.getMessage('False positive, low ROI, safety risk, duplicate, etc.')
+        )}
+      `,
+      this._footer(i18n.getMessage('Reject proposal'), this._confirmRejectOpportunity, true)
+    );
+  }
+
+  _renderAddNote() {
+    return this._modal(
+      i18n.getMessage('Add operational note'),
+      this._reasonField(
+        i18n.getMessage('Action taken, important context, escalation, next step...'),
+        i18n.getMessage('Note')
+      ),
+      this._footer(i18n.getMessage('Save note'), this._confirmAddNote)
     );
   }
 
@@ -320,6 +368,10 @@ export default class ActionDialogs extends AIUXElement {
         return this._renderManualRun(dialog.id);
       case 'rejectApproval':
         return this._renderRejectApproval(dialog.id);
+      case 'rejectOpportunity':
+        return this._renderRejectOpportunity(dialog.id);
+      case 'addNote':
+        return this._renderAddNote();
       case 'reactivate':
         return this._renderReactivate();
       case 'killSwitch':

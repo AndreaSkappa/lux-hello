@@ -30,7 +30,12 @@ const RESTRICTED = {
   prioritize: OPERATE,
   scenario: OPERATE,
   convertOpportunity: ['Admin', 'Owner'],
-  publishMonitoring: ['Admin', 'Owner']
+  createOpportunity: ['Admin', 'Owner'],
+  rejectOpportunity: ['Admin', 'Owner'],
+  publishMonitoring: ['Admin', 'Owner'],
+  rejectMonitoring: ['Admin', 'Owner'],
+  createMonitoring: ['Admin', 'Owner'],
+  createImprovement: ['Admin', 'Owner']
 };
 
 export function isPermitted(action, role) {

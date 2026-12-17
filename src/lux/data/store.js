@@ -125,7 +125,7 @@ class ConsoleStore {
   /**
    * Asks the page's dialog host to open a confirmation or form dialog.
    * `kind` is one of: request, manualRun, createRisk, dismissRisk,
-   * rejectApproval, reactivate, killSwitch, reset.
+   * rejectApproval, rejectOpportunity, addNote, reactivate, killSwitch, reset.
    */
   openDialog(kind, id = '') {
     this.dialog = {kind, id};
@@ -717,6 +717,476 @@ class ConsoleStore {
     this._audit('SAFETY SYSTEM RECOVERED', 'Policy / observability / executor restored', 'BS01');
     this._emit();
     return ok(i18n.getMessage('Safety dependencies restored.'));
+  }
+
+  // --------------------------------------------------- AI automation advisor
+
+  opportunity(id) {
+    return this.data.opportunities.find(o => o.id === id);
+  }
+
+  createOpportunity() {
+    const id = 'OP' + (310 + this.data.opportunities.length);
+    const serviceId = this.filters.service === 'all' ? 'BS01' : this.filters.service;
+    this.data.opportunities.unshift({
+      id,
+      name: 'Investigate repeated manual health checks',
+      serviceId,
+      frequency: 18,
+      successRate: 89,
+      confidence: 80,
+      saved: 7,
+      risk: 'Low',
+      mode: 'Shadow',
+      status: 'Proposed',
+      rollout: 'Shadow Mode',
+      rejectedReason: ''
+    });
+    this._audit(
+      'AUTOMATION OPPORTUNITY CREATED',
+      `${id} proposed based on recurring diagnostics`,
+      serviceId
+    );
+    this._emit();
+    return ok(i18n.getMessage('New automation opportunity {0} created.', [id]));
+  }
+
+  shadowOpportunity(id) {
+    const o = this.opportunity(id);
+    if (!o) return null;
+    o.rollout = 'Shadow Mode';
+    this._audit('SHADOW EVALUATION', `${o.name} · dry-run, no invocation`, o.serviceId);
+    this._emit();
+    return info(
+      i18n.getMessage(
+        'Shadow simulation completed. Checks only; no real execution and no execution counter consumed.'
+      )
+    );
+  }
+
+  /** Creates a Draft procedure from an opportunity and opens it in the Studio. */
+  convertOpportunity(id) {
+    const o = this.opportunity(id);
+    if (!o) return null;
+    o.status = 'Under Review';
+    const p = {
+      ...this.procedure('AUT008'),
+      id: 'AUT' + (300 + this.data.procedures.length),
+      name: o.name,
+      serviceId: o.serviceId,
+      mode: 'Human-Approved',
+      status: 'Draft',
+      version: 1,
+      ciId: this.data.cis.find(c => c.serviceId === o.serviceId)?.id || 'CI001'
+    };
+    this.data.procedures.push(p);
+    this._audit(
+      'AUTOMATION DRAFT CREATED',
+      `${p.id} from ${o.id} · cannot execute until approval`,
+      o.serviceId
+    );
+    this.studioId = p.id;
+    this.studioTab = 'definition';
+    this._emit();
+    return ok(i18n.getMessage('Created draft {0} from opportunity {1}', [p.id, o.id]));
+  }
+
+  rejectOpportunity(id, reason) {
+    const o = this.opportunity(id);
+    if (!o) return null;
+    o.status = 'Rejected';
+    o.rejectedReason = reason;
+    this._audit('AUTOMATION RECOMMENDATION REJECTED', `${id}: ${reason}`, o.serviceId);
+    this._emit();
+    return info(i18n.getMessage('{0} rejected with feedback.', [id]));
+  }
+
+  // ------------------------------------------------------ monitoring advisor
+
+  monitor(id) {
+    return this.data.monitoring.find(m => m.id === id);
+  }
+
+  createMonitoring() {
+    const serviceId = this.filters.service === 'all' ? 'BS01' : this.filters.service;
+    const id = 'MON' + (420 + this.data.monitoring.length);
+    this.data.monitoring.unshift({
+      id,
+      name: 'New error-rate warning suggestion',
+      serviceId,
+      metric: 'Error rate',
+      threshold: 3,
+      window: 5,
+      severity: 'Warning',
+      source: 'Monitoring Advisor',
+      state: 'Proposed',
+      expectedAlerts: 5
+    });
+    this._audit('MONITORING RECOMMENDATION', `${id} proposed`, serviceId);
+    this._emit();
+    return ok(i18n.getMessage('New monitoring proposal {0} created.', [id]));
+  }
+
+  _applyMonitorFields(m, fields = {}) {
+    if (fields.metric) m.metric = fields.metric;
+    if (Number.isFinite(fields.threshold)) m.threshold = fields.threshold;
+    if (Number.isFinite(fields.window)) m.window = fields.window;
+    if (fields.severity) m.severity = fields.severity;
+  }
+
+  simulateMonitoring(id, fields) {
+    const m = this.monitor(id);
+    if (!m) return null;
+    this._applyMonitorFields(m, fields);
+    m.state = 'Simulated';
+    m.expectedAlerts = 6;
+    this._audit(
+      'MONITORING BACKTEST',
+      `${id}: ${m.expectedAlerts} expected synthetic alerts, threshold ${m.threshold}`,
+      m.serviceId
+    );
+    this._emit();
+    return info(
+      i18n.getMessage('{0} simulated: {1} historical alerts (synthetic).', [
+        id,
+        String(m.expectedAlerts)
+      ])
+    );
+  }
+
+  publishMonitoring(id, fields) {
+    const m = this.monitor(id);
+    if (!m) return null;
+    this._applyMonitorFields(m, fields);
+    m.state = 'Approved / demo published';
+    this._audit(
+      'MONITORING RULE APPROVED',
+      `${id} · mock publication only, no external tool contacted`,
+      m.serviceId
+    );
+    this._emit();
+    return ok(
+      i18n.getMessage(
+        'Rule {0} marked approved in demo; external monitoring tool not modified.',
+        [id]
+      )
+    );
+  }
+
+  rejectMonitoring(id) {
+    const m = this.monitor(id);
+    if (!m) return null;
+    m.state = 'Rejected';
+    this._audit('MONITORING REJECTED', `${id} rejected by operator`, m.serviceId);
+    this._emit();
+    return info(i18n.getMessage('{0} rejected.', [id]));
+  }
+
+  // ----------------------------------------------------- runbook assistant
+
+  /** Rule-based assistant grounded in the synthetic records (no LLM). */
+  ask(question) {
+    const q = String(question || '').trim();
+    if (!q) return;
+    const d = this.data;
+    const ql = q.toLowerCase();
+    let answer = i18n.getMessage(
+      'The demo has no supporting evidence for that exact question. Try asking about blocked procedures, recent restarts or payment health.'
+    );
+    if (/block|sospes|threshold|limit/.test(ql)) {
+      answer = i18n.getMessage(
+        'There are {0} suspended procedures and {1} recorded policy blocks. Open Governance for audit and policy state.',
+        [
+          String(d.procedures.filter(p => p.status === 'Suspended').length),
+          String(d.audit.filter(a => a.action.includes('BLOCK')).length)
+        ]
+      );
+    } else if (/restart|execute|esegu/.test(ql)) {
+      const since = NOW.getTime() - 1440 * 60000;
+      const restarts = d.executions.filter(
+        e =>
+          e.procedure.toLowerCase().includes('restart') &&
+          new Date(e.start).getTime() >= since
+      ).length;
+      answer = i18n.getMessage(
+        'There are {0} restart executions in the last 24 hours; inspect the Execution History for linked logs. This is observed synthetic execution data, not a root-cause conclusion.',
+        [String(restarts)]
+      );
+    } else if (/payment|degrad|perch|why|cause/.test(ql)) {
+      answer = i18n.getMessage(
+        'Payment Gateway is currently {0}. Synthetic evidence includes memory trend, multiple connector restarts, and a temporal association with CHG003187. The deployment relationship is correlation, not established causation. See Root Cause & Impact.',
+        [d.services[0].health]
+      );
+    } else if (/approv/.test(ql)) {
+      answer = i18n.getMessage(
+        'There are {0} pending approvals. Decisions never override execution-time guardrails.',
+        [String(d.approvals.filter(a => a.status === 'Pending').length)]
+      );
+    }
+    d.chat.push({who: 'user', text: q}, {who: 'assistant', text: answer});
+    this._emit();
+  }
+
+  // ---------------------------------------------------------- shift handover
+
+  openRisks() {
+    return this.data.risks.filter(
+      r => !['Resolved', 'Mitigated', 'Dismissed'].includes(r.status)
+    );
+  }
+
+  /** Deterministic shift summary built from the current records. */
+  summaryText() {
+    const d = this.data;
+    const open = this.openRisks();
+    const priorities = open
+      .slice(0, 2)
+      .map(r => `${this.serviceName(r.serviceId)} (${r.type})`)
+      .join('; ');
+    return i18n.getMessage(
+      'SHIFT HANDOVER · 18 NOV 2026 · 17:30 UTC\n\nOpen preventive risks: {0}. Highest priority: {1}.\nPending execution or configuration approvals: {2}.\nSuspended automations: {3}. Key safety finding: {4} recent policy blocks.\nRepeated restart pattern: Payment Gateway connector; propose technical Problem investigation.\nSuggested next actions: validate Payment Gateway memory trend, review all pending approvals, investigate connector recurrence, confirm telemetry freshness.\n\nAll values are synthetic; human review is required prior to sending.',
+      [
+        String(open.length),
+        priorities,
+        String(d.approvals.filter(a => a.status === 'Pending').length),
+        String(d.procedures.filter(p => p.status === 'Suspended').length),
+        String(d.audit.filter(a => a.action.includes('BLOCK')).length)
+      ]
+    );
+  }
+
+  generateSummary() {
+    this.data.draftSummary = this.summaryText();
+    this._audit(
+      'HANDOVER DRAFT',
+      'AI-style deterministic synthesis generated; awaiting operator review',
+      'BS01'
+    );
+    this._emit();
+    return info(i18n.getMessage('Shift summary regenerated from current demo records.'));
+  }
+
+  saveSummary(text) {
+    this.data.draftSummary = text;
+    this._audit('SHIFT SUMMARY SAVED', 'Draft saved for validation', 'BS01');
+    this._emit();
+    return ok(i18n.getMessage('Shift summary draft saved.'));
+  }
+
+  finalizeSummary(text) {
+    this.data.draftSummary = text || this.summaryText();
+    this._audit(
+      'SHIFT HANDOVER FINALIZED',
+      'Operator reviewed and finalized synthetic handover',
+      'BS01'
+    );
+    this._emit();
+    return ok(
+      i18n.getMessage('Handover reviewed and finalized locally. No notification sent.')
+    );
+  }
+
+  addNote(text) {
+    this.data.notes.unshift({time: ago(0), text, by: 'Demo Operator'});
+    this._audit('COLLABORATION NOTE', 'Shift note created', 'BS01');
+    this._emit();
+    return ok(i18n.getMessage('Operational note saved.'));
+  }
+
+  // --------------------------------------------------------------- readiness
+
+  assessReadiness() {
+    for (const s of this.data.services) {
+      s.readiness = Math.round(s.scores.reduce((a, b) => a + b, 0) / 5);
+    }
+    this._audit(
+      'READINESS RECOMPUTED',
+      'Five dimensions equally weighted; operational score only',
+      'BS01'
+    );
+    this._emit();
+    return ok(i18n.getMessage('Readiness scores recomputed (5 × 20% weights).'));
+  }
+
+  createImprovement() {
+    const id = 'IMP' + (1001 + this.data.activity.length);
+    this.data.activity.unshift({
+      id,
+      serviceId: this.filters.service === 'all' ? 'BS01' : this.filters.service,
+      status: 'Proposed',
+      name: 'Improve telemetry and validate autonomous guardrails'
+    });
+    this._audit('IMPROVEMENT ACTION CREATED', `${id} · assigned to review`, 'BS01');
+    this._emit();
+    return ok(i18n.getMessage('{0} created as roadmap action.', [id]));
+  }
+
+  // --------------------------------------------------------------- scenarios
+
+  /**
+   * Runs one of the 16 scripted demo scenarios (UC01–UC16). Returns the toast
+   * result plus `path`, the page where the scenario's effect is visible.
+   */
+  runScenario(id) {
+    const d = this.data;
+    this.dialog = null;
+    let path = '/command';
+    let result;
+    switch (id) {
+      case 'UC01':
+        result = this.simulateMemoryDegradation();
+        path = '/predict';
+        break;
+      case 'UC02':
+        result = this.executeProcedure('AUT008', {
+          mode: 'Autonomous',
+          reason: 'UC02 predictive health-check'
+        });
+        path = '/execution';
+        break;
+      case 'UC03':
+        result = this.executeProcedure('AUT001', {
+          mode: 'Human-Approved',
+          reason: 'UC03 explicit human authorization'
+        });
+        path = '/governance';
+        break;
+      case 'UC04':
+        result = this.simulateFrequencyLimit();
+        path = '/governance';
+        break;
+      case 'UC05':
+        d.services[0].health = 'Degraded';
+        d.problems.unshift({
+          id: 'PRB-PROP-' + (d.problems.length + 1),
+          serviceId: 'BS01',
+          reason: 'Repeated connector restarts, transient improvement',
+          status: 'Proposed'
+        });
+        this._audit('RECURRING WORKAROUND', '12 restart observations / 24h; propose Problem', 'BS01');
+        result = info(i18n.getMessage('Repeated workaround identified; Problem proposal created'));
+        path = '/execution';
+        break;
+      case 'UC06': {
+        const o = d.opportunities[0];
+        o.status = 'Under Review';
+        o.rollout = 'Shadow Mode';
+        this._audit('AUTOMATION DISCOVERY', `${o.id}: ${o.name}, evidence reviewed`, o.serviceId);
+        result = info(i18n.getMessage('New automation proposal queued for review'));
+        path = '/advisor';
+        break;
+      }
+      case 'UC07':
+        d.monitoring[0].state = 'Simulated';
+        this._audit('MONITORING BACKTEST', 'MON401 · 1.8s for 5m; six historical alerts', 'BS01');
+        result = info(i18n.getMessage('Monitoring threshold backtested on synthetic history'));
+        path = '/monitoring';
+        break;
+      case 'UC08':
+        d.services[0].health = 'Degraded';
+        this._audit(
+          'CHANGE CORRELATION',
+          'Deployment CHG003187 preceded errors by 12 minutes; not proven causal',
+          'BS01'
+        );
+        result = info(
+          i18n.getMessage('Change/anomaly timeline highlighted with competing hypotheses')
+        );
+        path = '/rootcause';
+        break;
+      case 'UC09':
+        this._audit(
+          'BLAST RADIUS SIMULATION',
+          'Payment restart may affect shared integration and Digital Banking; predicted only',
+          'BS01'
+        );
+        result = info(i18n.getMessage('Dependency-based blast radius preview generated'));
+        path = '/rootcause';
+        break;
+      case 'UC10':
+        result = this.simulateCircuitBreaker();
+        path = '/governance';
+        break;
+      case 'UC11':
+        d.opportunities[0].rollout = 'Shadow Mode';
+        this._audit(
+          'SHADOW MODE',
+          'Clear Application Cache: dry-run policy evaluated, no actual action',
+          'BS01'
+        );
+        result = info(
+          i18n.getMessage('Shadow execution recorded; no real or synthetic system change')
+        );
+        path = '/advisor';
+        break;
+      case 'UC12':
+        d.security.telemetryFresh = false;
+        this._audit(
+          'OBSERVABILITY GAP',
+          'Payment telemetry stale; autonomous launch must fail-safe',
+          'BS01'
+        );
+        result = blocked(
+          i18n.getMessage('Blind spot simulated; unsafe actions now fail closed')
+        );
+        path = '/monitoring';
+        break;
+      case 'UC13':
+        d.draftSummary = this.summaryText();
+        this._audit('SHIFT SUMMARY CREATED', 'Editable summary generated for human review', 'BS01');
+        result = info(i18n.getMessage('Editable shift handover summary generated'));
+        path = '/handover';
+        break;
+      case 'UC14':
+        d.activeLocks.CI001 = 'AUT001';
+        this.executeProcedure('AUT008', {
+          mode: 'Autonomous',
+          ciId: 'CI001',
+          reason: 'UC14 competing action'
+        });
+        delete d.activeLocks.CI001;
+        this._audit(
+          'CONFLICT CHECK',
+          'A second action on CI001 was blocked by active reservation',
+          'BS01'
+        );
+        result = blocked(
+          i18n.getMessage('Competing remediation blocked by target CI lock')
+        );
+        path = '/governance';
+        break;
+      case 'UC15': {
+        const o = d.opportunities[1];
+        o.status = 'Rejected';
+        o.rejectedReason =
+          'False positive: operator found recurring events are scheduled load tests';
+        this._audit(
+          'FALSE POSITIVE FEEDBACK',
+          'OP302 rejected with reason; suppress repeat without new evidence',
+          'BS02'
+        );
+        result = info(i18n.getMessage('False-positive rejection and reason saved'));
+        path = '/advisor';
+        break;
+      }
+      case 'UC16':
+        d.services[0].readiness = Math.min(100, d.services[0].readiness + 2);
+        this._audit(
+          'READINESS ASSESSMENT',
+          'Payment Gateway: five dimensions recalculated; improvement plan retained',
+          'BS01'
+        );
+        result = info(
+          i18n.getMessage('Readiness re-evaluated across five explainable dimensions')
+        );
+        path = '/readiness';
+        break;
+      default:
+        return null;
+    }
+    d.scenarios[id] = true;
+    this._emit();
+    return {...result, path};
   }
 }
 

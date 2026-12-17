@@ -13,7 +13,14 @@ const AVAILABLE_ROUTES = [
   '/risks',
   '/execution',
   '/studio',
-  '/governance'
+  '/governance',
+  '/advisor',
+  '/monitoring',
+  '/rootcause',
+  '/runbooks',
+  '/handover',
+  '/readiness',
+  '/scenarios'
 ];
 
 /**
