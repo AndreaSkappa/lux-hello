@@ -2,7 +2,7 @@ import {html, css, nothing} from 'lit';
 import {customElement, property} from 'lit/decorators.js';
 import {AIUXElement} from '@servicenow/aiux/aiux-components-core';
 
-@customElement('x-475313-lux-hello-lux-hello-feature-card')
+@customElement('x-dei-lux-hello-lux-hello-feature-card')
 export default class FeatureCard extends AIUXElement {
   @property({type: String}) index = '';
   @property({type: String}) title = '';

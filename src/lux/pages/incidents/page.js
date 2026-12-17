@@ -6,7 +6,7 @@ import '@servicenow/aiux/aiux-components-list';
 import {ListDataManager} from '@servicenow/aiux/aiux-components-list';
 import {resolveUrlParams, writeToUrl} from './url-sync.js';
 
-@customElement('x-475313-lux-hello-lux-hello-incidents-page')
+@customElement('x-dei-lux-hello-lux-hello-incidents-page')
 export default class IncidentsPage extends AIUXElement {
   static styles = css`
     :host {

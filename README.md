@@ -1,7 +1,7 @@
 # lux-hello
 
 Portale Lux (ServiceNow AI Experience / AIUX) per l'istanza `deloittedemosam` (https://deloittedemosam.service-now.com).
-App scoped `x_475313_lux_hello`, generata con `now-sdk init --template javascript.aiux`.
+App scoped `x_dei_lux_hello` (prefisso vendor `dei`), generata con `now-sdk init --template javascript.aiux`.
 
 - Codice dell'app: `src/lux/` (`application.js`, `theme.js`, `pages/`, `widgets/`)
 - Configurazione: `aiux.json` (URL `/aiux/lux-hello`, landing `/home`), `now.config.json`
@@ -56,12 +56,8 @@ corepack pnpm build
 corepack pnpm run deploy
 ```
 
-L'app è stata installata per la prima volta su `dev394734`; su
-`deloittedemosam` va installata con i comandi qui sopra.
-
-Lo scope `x_475313_lux_hello` usa il prefisso vendor di `dev394734`. Prima di
-installare, controlla il prefisso di `deloittedemosam` (proprietà
-`glide.appcreator.company.code`): se è diverso, valuta se rinominare lo scope.
+Prima della prima installazione verifica che lo scope `x_dei_lux_hello` non
+esista già su `deloittedemosam` (tabella `sys_scope`).
 
 ## Note per le sessioni cloud di Claude Code
 

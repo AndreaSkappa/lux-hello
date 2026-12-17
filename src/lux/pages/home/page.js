@@ -4,7 +4,7 @@ import {AIUXElement} from '@servicenow/aiux/aiux-components-core';
 import {i18n} from '@servicenow/aiux/aiux-services';
 import './components/feature-card.js';
 
-@customElement('x-475313-lux-hello-lux-hello-home-page')
+@customElement('x-dei-lux-hello-lux-hello-home-page')
 export default class HomePage extends AIUXElement {
   // Layout, color, and spacing all come from DaisyUI components + Tailwind
   // utilities below; `static styles` is reserved for `:host` only.
@@ -74,7 +74,7 @@ export default class HomePage extends AIUXElement {
 
         <ul class="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <li>
-            <x-475313-lux-hello-lux-hello-feature-card
+            <x-dei-lux-hello-lux-hello-feature-card
               index="01"
               title=${i18n.getMessage('Documentation')}
               description=${i18n.getMessage(
@@ -82,27 +82,27 @@ export default class HomePage extends AIUXElement {
               )}
               href=""
               linkLabel=${i18n.getMessage('Learn')}
-            ></x-475313-lux-hello-lux-hello-feature-card>
+            ></x-dei-lux-hello-lux-hello-feature-card>
           </li>
           <li>
-            <x-475313-lux-hello-lux-hello-feature-card
+            <x-dei-lux-hello-lux-hello-feature-card
               index="02"
               title=${i18n.getMessage('AI-ready out of the box')}
               description=${i18n.getMessage(
                 'Start building with AIUX agent skills and linting rules already configured — your AI coding agent understands your project conventions from the start.'
               )}
               linkLabel=${i18n.getMessage('Build')}
-            ></x-475313-lux-hello-lux-hello-feature-card>
+            ></x-dei-lux-hello-lux-hello-feature-card>
           </li>
           <li>
-            <x-475313-lux-hello-lux-hello-feature-card
+            <x-dei-lux-hello-lux-hello-feature-card
               index="03"
               title=${i18n.getMessage('Deploy to ServiceNow')}
               description=${i18n.getMessage(
                 "When you're ready, push your experience to a ServiceNow instance with a single command using the built-in deploy pipeline."
               )}
               linkLabel=${i18n.getMessage('Deploy')}
-            ></x-475313-lux-hello-lux-hello-feature-card>
+            ></x-dei-lux-hello-lux-hello-feature-card>
           </li>
         </ul>
       </div>
