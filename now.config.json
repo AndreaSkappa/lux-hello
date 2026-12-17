@@ -1,6 +1,6 @@
 {
-  "scope": "x_lux_hello",
-  "scopeId": "0c8655cf3186447eb1e3efdc4d1d5d3a",
+  "scope": "x_dei_lux_hello",
+  "scopeId": "31c6ea63133043e48a4dcab9f2830e40",
   "name": "lux-hello",
   "metadataDir": "src/plugin-xmls",
   "appOutputDir": "dist-metadata/app",

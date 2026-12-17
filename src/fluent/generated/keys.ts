@@ -7,91 +7,91 @@ declare global {
                 explicit: {
                     'aiux-color-swatch|lux-hello': {
                         table: 'sys_aix_color_swatch'
-                        id: '72452d018eb9d0e98c0ff6aa085c9ad0'
+                        id: '3266de56d283576363c84b5283f76754'
                     }
-                    'aiux-experience-page-rel|x-lux-hello-lux-hello-home-page': {
+                    'aiux-experience-page-rel|x-dei-lux-hello-lux-hello-home-page': {
                         table: 'sys_aix_experience_page_rel'
-                        id: '2db794d1c57725bff24c3b76631e7f1a'
+                        id: '02cb6c7a84b31f1ef3f16c13a2065b3b'
                     }
-                    'aiux-experience-page-rel|x-lux-hello-lux-hello-incidents-page': {
+                    'aiux-experience-page-rel|x-dei-lux-hello-lux-hello-incidents-page': {
                         table: 'sys_aix_experience_page_rel'
-                        id: '462ec2aed0975192d56230aa2ba4e10e'
+                        id: '7f8083186d5023d86017c503961098bd'
                     }
                     'aiux-experience-prop|appHeadCss': {
                         table: 'sys_aix_experience_properties'
-                        id: '496c7813fc6efae3b82b4ebc5d214336'
+                        id: '1bbae47078e6acd7ada36e3ca38126f2'
                     }
                     'aiux-experience-prop|appPlatform': {
                         table: 'sys_aix_experience_properties'
-                        id: 'aa9105da9099b07df2c9d097cba5195b'
+                        id: '94cb24c48623ee6e4d1422c66fb5bb6a'
                     }
                     'aiux-experience-prop|appTailwindCss': {
                         table: 'sys_aix_experience_properties'
-                        id: '928e7bc0c23c07e9810e433c817642c4'
+                        id: '3232e95486c2e7c3c443545fe408a3f7'
                     }
                     'aiux-experience|lux-hello': {
                         table: 'sys_aix_experience'
-                        id: '765d3bc2515c1569fbff6d9f80fa272b'
+                        id: '07a152bbbc96c990b686cebdc9a63c0c'
                     }
                     'aiux-layout-widget|lifecycle': {
                         table: 'sys_aix_widget'
-                        id: '17b3f6e1f1190aa7b6dcd4de5b72b1f3'
+                        id: 'd26221a80a58aac443db27b8be5caa8d'
                     }
-                    'aiux-page-widget|x-lux-hello-lux-hello-home-page': {
+                    'aiux-page-widget|x-dei-lux-hello-lux-hello-home-page': {
                         table: 'sys_aix_widget'
-                        id: '281e6201cb369539a18c6f1e0330e2b9'
+                        id: 'b88e4392d1d2717d53530af107cc7422'
                     }
-                    'aiux-page-widget|x-lux-hello-lux-hello-incidents-page': {
+                    'aiux-page-widget|x-dei-lux-hello-lux-hello-incidents-page': {
                         table: 'sys_aix_widget'
-                        id: 'b2250522e686b08f64139160168693c1'
+                        id: 'c2014fb50562cee126017d70f23815d1'
                     }
-                    'aiux-page|x-lux-hello-lux-hello-home-page': {
+                    'aiux-page|x-dei-lux-hello-lux-hello-home-page': {
                         table: 'sys_aix_page'
-                        id: '0b5f1536962e3bbb070d38e69f8680c7'
+                        id: '77a3ac6a5fd617c8082989bfc8a3b6e1'
                     }
-                    'aiux-page|x-lux-hello-lux-hello-incidents-page': {
+                    'aiux-page|x-dei-lux-hello-lux-hello-incidents-page': {
                         table: 'sys_aix_page'
-                        id: '84ca2a80be20c2e21237e02033466d95'
+                        id: '09eab14f1bc260b2afd599a739a644e9'
                     }
-                    'aiux-project|x-lux-hello-lux-hello': {
+                    'aiux-project|x-dei-lux-hello-lux-hello': {
                         table: 'sys_aix_project'
-                        id: '44e83e257b985d7bcb9d69af751e9ca3'
+                        id: 'fb53a30c1fed99daed623080b28993db'
                     }
                     'aiux-theme|lux-hello': {
                         table: 'sys_aix_theme'
-                        id: '3733a5c5ae301a0839d1d9b8b4023c7c'
+                        id: '35ce2da8c84d695d4386bc783c3872d7'
                     }
-                    'aiux-widget|x-lux-hello-lux-hello-hello-world': {
+                    'aiux-widget|x-dei-lux-hello-lux-hello-hello-world': {
                         table: 'sys_aix_widget'
-                        id: '170fef26e2fe4f939ffe09fe23cd0295'
+                        id: '22abcf08a1b1b6aa9bb8fe39b712df7a'
                     }
                     bom_json: {
                         table: 'sys_module'
-                        id: 'b05242008d974e57b9852e6c8aa807f9'
+                        id: 'eadfe6411ba24eedbbad41f1b5eda282'
                     }
                     package_json: {
                         table: 'sys_module'
-                        id: '998daf097cc14ac083e044cc7534c0cd'
+                        id: '0987e605f6ab4357a73333c382ab3e04'
                     }
                     'sys-analytics-app|lux-hello': {
                         table: 'sys_analytics_app'
-                        id: '3813fc34636259c7f109156ec17a081f'
+                        id: 'b66ce2425f7e83df7f7163656254fcfc'
                     }
                 }
                 composite: [
                     {
-                        table: 'sn_glider_source_artifact_m2m'
-                        id: '45041531546d4b86b48b9c296c58f934'
+                        table: 'sn_glider_source_artifact'
+                        id: '471118dca52c4e3987bb54828b4ead47'
                         key: {
-                            application_file: '44e83e257b985d7bcb9d69af751e9ca3'
-                            source_artifact: '59fde1261aca42dc9e9a0a06cef5e14a'
+                            name: 'aiux-source fb53a30c1fed99daed623080b28993db'
                         }
                     },
                     {
-                        table: 'sn_glider_source_artifact'
-                        id: '59fde1261aca42dc9e9a0a06cef5e14a'
+                        table: 'sn_glider_source_artifact_m2m'
+                        id: '5dee9975af9a438b9fca2bf92b0a89a0'
                         key: {
-                            name: 'aiux-source 44e83e257b985d7bcb9d69af751e9ca3'
+                            application_file: 'fb53a30c1fed99daed623080b28993db'
+                            source_artifact: '471118dca52c4e3987bb54828b4ead47'
                         }
                     },
                 ]

@@ -15,7 +15,7 @@ const {
   discoverable
 } = decorators;
 
-@customElement('x-lux-hello-lux-hello-hello-world')
+@customElement('x-dei-lux-hello-lux-hello-hello-world')
 @name('Hello World')
 @description('A simple greeting widget.')
 @bestFor('Displaying a greeting on the home page.')

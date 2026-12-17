@@ -7,8 +7,8 @@
     "build": "now-sdk build",
     "doctor": "aiux doctor",
     "dev": "now-sdk run dev",
-    "deploy": "now-sdk install",
-    "deploy:reinstall": "now-sdk install --reinstall",
+    "deploy": "now-sdk install --auth deloittedemosam",
+    "deploy:reinstall": "now-sdk install --reinstall --auth deloittedemosam",
     "lint": "eslint .",
     "agent:skills": "node scripts/setup-agent-skills.mjs",
     "postinstall": "node scripts/setup-agent-skills.mjs"
