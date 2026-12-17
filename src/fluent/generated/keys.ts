@@ -136,7 +136,7 @@ declare global {
                     }
                     'aiux-layout-widget|lifecycle': {
                         table: 'sys_aix_widget'
-                        id: 'd26221a80a58aac443db27b8be5caa8d'
+                        id: '0a9a7d1b9be5480ca641e86561c431dd'
                     }
                     'aiux-m2m-widget-dep|x-dei-lux-hello-lux-hello-advisor-page|action-dialogs.js': {
                         table: 'sys_aix_m2m_widget_dependency'
