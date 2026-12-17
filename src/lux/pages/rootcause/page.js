@@ -16,10 +16,11 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Root Cause, Change Correlation & Business Impact for the selected service. */
 @customElement('x-dei-lux-hello-lux-hello-rootcause-page')
+@title('Root Cause, Change Correlation & Business Impact')
 @global(false)
 export default class RootCausePage extends AIUXElement {
   _store = new StoreController(this);

@@ -17,7 +17,7 @@ import '../../components/console-panel.js';
 import '../../components/status-badge.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Numeric guardrails: [field key, label getter]. */
 const LIMIT_FIELDS = [
@@ -59,6 +59,7 @@ const LIFECYCLE = ['Draft', 'Review', 'Approved', 'Active', 'Suspended'];
  * policy only changes once the change is approved in Governance.
  */
 @customElement('x-dei-lux-hello-lux-hello-studio-page')
+@title('Automation Configuration & Policy Studio')
 @global(false)
 export default class StudioPage extends AIUXElement {
   _store = new StoreController(this);

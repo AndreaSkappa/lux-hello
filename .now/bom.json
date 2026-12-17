@@ -18,16 +18,16 @@
     "component": {
       "type": "application",
       "name": "lux-hello",
-      "version": "1.0.0",
-      "bom-ref": "pkg:servicenow/lux-hello@1.0.0?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40",
+      "version": "1.0.1",
+      "bom-ref": "pkg:servicenow/lux-hello@1.0.1?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40",
       "description": "AIUX application: lux-hello",
-      "purl": "pkg:servicenow/lux-hello@1.0.0?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40"
+      "purl": "pkg:servicenow/lux-hello@1.0.1?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40"
     }
   },
   "components": [],
   "dependencies": [
     {
-      "ref": "pkg:servicenow/lux-hello@1.0.0?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40"
+      "ref": "pkg:servicenow/lux-hello@1.0.1?sys_scope_id=31c6ea63133043e48a4dcab9f2830e40"
     }
   ]
 }

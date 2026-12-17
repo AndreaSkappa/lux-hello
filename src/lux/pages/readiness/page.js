@@ -16,7 +16,7 @@ import '../../components/console-panel.js';
 import '../../components/stat-grid.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 const DIMENSIONS = [
   () => i18n.getMessage('Observability coverage'),
@@ -75,6 +75,7 @@ function levelOf(score) {
 
 /** Continuous Improvement & Autonomous Readiness. */
 @customElement('x-dei-lux-hello-lux-hello-readiness-page')
+@title('Continuous Improvement & Autonomous Readiness')
 @global(false)
 export default class ReadinessPage extends AIUXElement {
   _store = new StoreController(this);

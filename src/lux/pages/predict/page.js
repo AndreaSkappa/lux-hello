@@ -17,7 +17,7 @@ import '../../components/status-badge.js';
 import '../../components/forecast-chart.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Illustrative capacity projections: [domain, used %, growth/day %, horizon, recommendation]. */
 const CAPACITY = [
@@ -28,6 +28,7 @@ const CAPACITY = [
 
 /** Predictive Health & Capacity Forecast. */
 @customElement('x-dei-lux-hello-lux-hello-predict-page')
+@title('Predictive Health & Capacity Forecast')
 @global(false)
 export default class PredictPage extends AIUXElement {
   _store = new StoreController(this);

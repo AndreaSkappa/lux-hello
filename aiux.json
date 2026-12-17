@@ -4,6 +4,9 @@
   "basename": "lux-hello",
   "srcDir": "src/lux",
   "landing": "/command",
+  "experienceAcls": [
+    {"decision": "allow_if", "securityAttribute": "user_is_authenticated"}
+  ],
   "createAnalyticsApp": true,
   "development": {
     "token": ""

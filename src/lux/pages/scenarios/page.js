@@ -11,7 +11,7 @@ import '../../components/demo-banner.js';
 import '../../components/console-panel.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** The 16 scripted stories: [id, name getter, description getter]. */
 const SCENARIOS = [
@@ -35,6 +35,7 @@ const SCENARIOS = [
 
 /** Demo Scenarios · End-to-End Validation. */
 @customElement('x-dei-lux-hello-lux-hello-scenarios-page')
+@title('Demo Scenarios · End-to-End Validation')
 @global(false)
 export default class ScenariosPage extends AIUXElement {
   _store = new StoreController(this);

@@ -5,6 +5,10 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    'aiux-acl|experience:lux-hello|read|allow_if||user_is_authenticated': {
+                        table: 'sys_security_acl'
+                        id: '4c6b10e066ff4a15ae228cf21106b8f5'
+                    }
                     'aiux-color-swatch|lux-hello': {
                         table: 'sys_aix_color_swatch'
                         id: '3266de56d283576363c84b5283f76754'

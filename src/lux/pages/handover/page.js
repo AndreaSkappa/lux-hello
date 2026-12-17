@@ -14,10 +14,11 @@ import '../../components/console-panel.js';
 import '../../components/stat-grid.js';
 import '../../components/action-dialogs.js';
 
-const {global} = decorators;
+const {global, title} = decorators;
 
 /** Shift Handover & Operations Collaboration. */
 @customElement('x-dei-lux-hello-lux-hello-handover-page')
+@title('Shift Handover & Operations Collaboration')
 @global(false)
 export default class HandoverPage extends AIUXElement {
   _store = new StoreController(this);
