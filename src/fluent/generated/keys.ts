@@ -515,6 +515,10 @@ declare global {
                         table: 'sys_module'
                         id: 'eadfe6411ba24eedbbad41f1b5eda282'
                     }
+                    'otto-chat-channel': {
+                        table: 'sys_now_assist_deployment_channel'
+                        id: '0d13124434024d27bc5e011c8578bea4'
+                    }
                     package_json: {
                         table: 'sys_module'
                         id: '0987e605f6ab4357a73333c382ab3e04'
