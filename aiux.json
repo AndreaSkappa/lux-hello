@@ -1,0 +1,14 @@
+{
+  "name": "lux-hello",
+  "projectId": "x-dei-lux-hello-lux-hello",
+  "basename": "lux-hello",
+  "srcDir": "src/lux",
+  "landing": "/command",
+  "createAnalyticsApp": true,
+  "development": {
+    "token": ""
+  },
+  "build": {
+    "exclude": ["**/*.test.js", "**/test/**"]
+  }
+}

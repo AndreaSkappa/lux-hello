@@ -1,1 +1,0 @@
-!function(e,t,i){"use strict";class l extends i.AIUXAppLayoutElement{renderLayout(){return e.html`<div style="padding:10px">${this.renderPage()}</div>`}}t.customElement("aiux-widget-sandbox-bare-layout")(l)}(globalThis.__lit,globalThis.__lit,globalThis.__aiuxCore);

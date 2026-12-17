@@ -1,2 +1,0 @@
-import{html as l}from"lit";import{customElement as e}from"lit/decorators.js";import{AIUXElement as o}from"/aiux/assets/core/core.js";import"../../chunks/index-RUstjv8S.js";import"@servicenow/aiux-services";class r extends o{render(){return l`<x-dei-lux-hello-lux-hello-hello-world></x-dei-lux-hello-lux-hello-hello-world>`}}e("aiux-widget-sandbox-x-dei-lux-hello-lux-hello-hello-world-bare-page")(r);export{r as default};
-//# sourceMappingURL=page-LAmjpHeC.js.map
