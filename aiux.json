@@ -1,7 +1,7 @@
 {
   "name": "lux-hello",
   "projectId": "x-dei-lux-hello-lux-hello",
-  "basename": "lux-hello",
+  "basename": "lux-console",
   "srcDir": "src/lux",
   "landing": "/command",
   "experienceAcls": [

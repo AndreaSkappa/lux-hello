@@ -5,13 +5,23 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    'aiux-acl|experience:lux-console|read|allow_if||user_is_authenticated': {
+                        table: 'sys_security_acl'
+                        id: '296cc27504554de2a972400e53271bee'
+                    }
                     'aiux-acl|experience:lux-hello|read|allow_if||user_is_authenticated': {
                         table: 'sys_security_acl'
                         id: '4c6b10e066ff4a15ae228cf21106b8f5'
+                        deleted: true
+                    }
+                    'aiux-color-swatch|lux-console': {
+                        table: 'sys_aix_color_swatch'
+                        id: '09df1f67709741980021c0c4ea2fd12a'
                     }
                     'aiux-color-swatch|lux-hello': {
                         table: 'sys_aix_color_swatch'
                         id: '3266de56d283576363c84b5283f76754'
+                        deleted: true
                     }
                     'aiux-dependency|action-dialogs.js': {
                         table: 'sys_aix_dependency'
@@ -115,9 +125,14 @@ declare global {
                         table: 'sys_aix_experience_properties'
                         id: '3232e95486c2e7c3c443545fe408a3f7'
                     }
+                    'aiux-experience|lux-console': {
+                        table: 'sys_aix_experience'
+                        id: '2ae8462dfef109d12abcd5de7fb11d24'
+                    }
                     'aiux-experience|lux-hello': {
                         table: 'sys_aix_experience'
                         id: '07a152bbbc96c990b686cebdc9a63c0c'
+                        deleted: true
                     }
                     'aiux-layout-widget|lifecycle': {
                         table: 'sys_aix_widget'
@@ -483,9 +498,14 @@ declare global {
                         table: 'sys_aix_project'
                         id: 'fb53a30c1fed99daed623080b28993db'
                     }
+                    'aiux-theme|lux-console': {
+                        table: 'sys_aix_theme'
+                        id: 'd5b94f2438d5ccfe6f8419cd87b4a385'
+                    }
                     'aiux-theme|lux-hello': {
                         table: 'sys_aix_theme'
                         id: '35ce2da8c84d695d4386bc783c3872d7'
+                        deleted: true
                     }
                     'aiux-widget|x-dei-lux-hello-lux-hello-hello-world': {
                         table: 'sys_aix_widget'
@@ -499,9 +519,14 @@ declare global {
                         table: 'sys_module'
                         id: '0987e605f6ab4357a73333c382ab3e04'
                     }
+                    'sys-analytics-app|lux-console': {
+                        table: 'sys_analytics_app'
+                        id: '0b2d2298c98cfa609e590a7de4ac6488'
+                    }
                     'sys-analytics-app|lux-hello': {
                         table: 'sys_analytics_app'
                         id: 'b66ce2425f7e83df7f7163656254fcfc'
+                        deleted: true
                     }
                 }
                 composite: [
