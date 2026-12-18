@@ -4,7 +4,7 @@ import {customElement} from 'lit/decorators.js';
 import {AIUXElement} from '@servicenow/aiux/aiux-components-core';
 
 const SANDBOX_WIDGETS = [{"name":"hello-world","tag":"x-dei-lux-hello-lux-hello-hello-world"}];
-const SANDBOX_BASE = "/aiux/lux-hello/.widget-sandbox";
+const SANDBOX_BASE = "/aiux/lux-console/.widget-sandbox";
 
 @customElement('aiux-widget-sandbox-index-page')
 export default class AiuxWidgetSandboxIndex extends AIUXElement {
