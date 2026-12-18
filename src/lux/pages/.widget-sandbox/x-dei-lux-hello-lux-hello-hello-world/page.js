@@ -102,8 +102,8 @@ export default class AiuxWidgetSandbox_x_dei_lux_hello_lux_hello_hello_world ext
   render() {
     return html`
       <div class="container">
-        <a class="back" href="/aiux/lux-hello/.widget-sandbox">← all widgets</a>
-        <a class="bare-link" href="/aiux/lux-hello/.widget-sandbox-bare/x-dei-lux-hello-lux-hello-hello-world">widget only →</a>
+        <a class="back" href="/aiux/lux-console/.widget-sandbox">← all widgets</a>
+        <a class="bare-link" href="/aiux/lux-console/.widget-sandbox-bare/x-dei-lux-hello-lux-hello-hello-world">widget only →</a>
         <p class="eyebrow">Widget</p>
         <h1>${WIDGET_NAME}</h1>
         <div class="meta">
